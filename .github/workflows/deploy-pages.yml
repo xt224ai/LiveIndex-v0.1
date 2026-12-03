@@ -35,7 +35,9 @@ jobs:
       - run: pnpm run build
         env:
           # 必须在仓库 Settings → Secrets and variables → Actions 添加 VITE_AMAP_KEY
+          # VITE_AMAP_SECURITY_CODE（安全密钥 jscode）可选：配置后线上使用 JS API 2.0 矢量底图
           VITE_AMAP_KEY: ${{ secrets.VITE_AMAP_KEY }}
+          VITE_AMAP_SECURITY_CODE: ${{ secrets.VITE_AMAP_SECURITY_CODE }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

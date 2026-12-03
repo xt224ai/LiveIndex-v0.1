@@ -1,9 +1,10 @@
+import { ensurePlugin } from '../amap/loader';
 import { recordCall } from '../quota/tracker';
 import { estimateMinutes, toMinutes, type CommuteMode, type LngLatLike } from './estimate';
 
 /**
  * 高德 JS API 路线规划封装（浏览器端，消耗 JS API 配额）。
- * 1.4.15 的插件用 AMap.plugin() 懒加载；结果 time 字段经 toMinutes 单位自适应。
+ * 插件懒加载（1.4/2.0 通用）；结果 time 字段经 toMinutes 单位自适应。
  * 所有调用都会记入配额本地统计。
  */
 
@@ -15,30 +16,6 @@ const PLUGIN_OF: Record<CommuteMode, string> = {
   drive: 'AMap.Driving',
   ebike: 'AMap.Riding',
 };
-
-const loaded = new Set<string>();
-
-function ensureAMap(): AMapNS {
-  if (!window.AMap) throw new Error('地图尚未加载完成');
-  return window.AMap;
-}
-
-/** 懒加载官方插件（幂等） */
-export async function ensurePlugin(plugin: string): Promise<AMapNS> {
-  const AMap = ensureAMap();
-  if (loaded.has(plugin)) return AMap;
-  await new Promise<void>((resolve) => {
-    try {
-      AMap.plugin(plugin, () => resolve());
-    } catch {
-      resolve();
-    }
-    // 兜底：插件加载卡住时 15 秒后放行（后续调用会自然失败并显示 —）
-    window.setTimeout(resolve, 15_000);
-  });
-  loaded.add(plugin);
-  return AMap;
-}
 
 /** 单次路线规划：返回门到门分钟数；失败/无路线返回 null */
 export async function routeMinutes(

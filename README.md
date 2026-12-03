@@ -42,8 +42,9 @@ pnpm build          # 类型检查 + 生产构建（产物在 dist/）
 
 排障：
 
-- 若地图加载失败，确认 Key 类型为「Web端(JS API)」、控制台域名白名单包含 `localhost`
-- 默认使用 JS API **1.4.15**（仅需 Key）；如需 2.0，在 `.env.local` 设置 `VITE_AMAP_VERSION=2.0` 并填写安全密钥 `VITE_AMAP_SECURITY_CODE`
+- 若地图加载失败，确认 Key 类型为「Web端(JS API)」、控制台域名白名单包含 `localhost` 和 `xt224ai.github.io`
+- 默认使用 JS API **2.0**（新一代矢量底图）：需要安全密钥 jscode，已配置在 `.env.local` 的 `VITE_AMAP_SECURITY_CODE`（明文模式，个人项目可接受；生产可用服务端代理转发）
+- 如需回退 1.4.15（仅需 Key、无安全密钥）：`.env.local` 设 `VITE_AMAP_VERSION=1.4.15` 并清空 `VITE_AMAP_SECURITY_CODE`
 - 页面展示的调用量为**浏览器本地统计**，精确配额以高德控制台为准
 
 ## 部署到 GitHub Pages

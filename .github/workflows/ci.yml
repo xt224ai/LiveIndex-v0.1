@@ -28,3 +28,4 @@ jobs:
         env:
           # CI 构建可以没有 Key（页面会显示配置提示）；部署构建请在仓库 Secret 里配置
           VITE_AMAP_KEY: ${{ secrets.VITE_AMAP_KEY }}
+          VITE_AMAP_SECURITY_CODE: ${{ secrets.VITE_AMAP_SECURITY_CODE }}
