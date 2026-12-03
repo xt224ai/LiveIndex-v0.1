@@ -72,10 +72,16 @@ function median(nums: number[]): number {
 
 function readJsonl<T>(path: string): T[] {
   if (!existsSync(path)) return [];
-  return readFileSync(path, 'utf8')
-    .split(/\r?\n/)
-    .filter((l) => l.trim())
-    .map((l) => JSON.parse(l) as T);
+  const out: T[] = [];
+  for (const line of readFileSync(path, 'utf8').split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    try {
+      out.push(JSON.parse(line) as T);
+    } catch {
+      /* 半行写入（爬虫并发追加时可能读到）或坏行，跳过 */
+    }
+  }
+  return out;
 }
 
 function main(): void {
