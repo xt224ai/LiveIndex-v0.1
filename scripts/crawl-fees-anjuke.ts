@@ -256,10 +256,12 @@ async function main(): Promise<void> {
   // ── 详情阶段 ──
   let count = 0;
   let feeCount = valid.filter((r) => r.propertyFee != null).length;
+  /** 连续「无费用且无坐标」的记录数：安居客软限流会返回 200 但剥掉数据字段的残页 */
+  let emptyStreak = 0;
   try {
     for (const { id, name, district } of catalog.items) {
       if (count >= MAX) {
-        console.log(`达到单次上限 ${MAX}，明天/解锁后再续跑`);
+        console.log(`达到单次上限 ${MAX}，解锁/冷却后再续跑`);
         break;
       }
       if (done.has(id)) continue;
@@ -279,6 +281,20 @@ async function main(): Promise<void> {
       done.add(id);
       count++;
       if (rec.propertyFee != null) feeCount++;
+      const isEmpty = rec.propertyFee == null && rec.lng == null && rec.parkingInfo == null;
+      emptyStreak = isEmpty ? emptyStreak + 1 : 0;
+      if (emptyStreak >= 10) {
+        console.log(`⛔ 连续 ${emptyStreak} 条返回无费用无坐标的残页（软限流），提前收工`);
+        console.log(`本次已抓 ${count} 条，有效费用累计 ${feeCount} 条（断点已保存，冷却后可续跑）`);
+        console.log(
+          [
+            '提示：残页通常在连续请求约 1700 次后出现；',
+            '1. 等数小时冷却后重跑 pnpm run crawl:fees（脚本会从断点继续）',
+            '2. 或注入会话 Cookie：ANJUKE_COOKIE="..." pnpm run crawl:fees',
+          ].join('\n'),
+        );
+        process.exit(2);
+      }
       if (count % 20 === 0) {
         console.log(`进度 ${count}/${catalog.items.length}：最新 ${name} 物业费=${rec.propertyFee ?? '—'}（累计费用 ${feeCount} 条）`);
       }
