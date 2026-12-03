@@ -1,0 +1,22 @@
+/** 高德 JS API Key（Web 端类型，来自 .env.local） */
+export const AMAP_KEY: string = (import.meta.env.VITE_AMAP_KEY as string | undefined) ?? '';
+
+/** JS API 版本：1.4.15 仅需 Key；2.0 需配合安全密钥 */
+export const AMAP_VERSION: string =
+  (import.meta.env.VITE_AMAP_VERSION as string | undefined) || '1.4.15';
+
+/** 高德控制台安全密钥（jscode，仅 2.0 需要） */
+export const AMAP_SECURITY_CODE: string =
+  (import.meta.env.VITE_AMAP_SECURITY_CODE as string | undefined) ?? '';
+
+/** 高德免费日配额（以控制台为准；页面做本地调用统计展示） */
+export const DAILY_QUOTA = 150_000;
+
+export const DATA_URL = `${import.meta.env.BASE_URL}data/gaoxin.json`;
+
+/** 成都高新区（GCJ-02 坐标） */
+export const DEFAULT_CENTER: [number, number] = [104.064, 30.556];
+export const DEFAULT_ZOOM = 13;
+
+/** TODO：建仓后替换为真实仓库地址 */
+export const REPO_URL = 'https://github.com/TODO/liveindex';

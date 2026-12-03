@@ -1,0 +1,4 @@
+# pnpm 11+ 构建脚本审批（https://pnpm.io/settings/build）
+# esbuild 需要运行安装脚本（vite / tsx 依赖其平台二进制）
+allowBuilds:
+  esbuild: true

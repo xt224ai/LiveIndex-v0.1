@@ -1,0 +1,2207 @@
+{
+  "note": "演示种子数据：名称与费用均为虚构，仅用于 M0 原型验证，不代表真实小区。",
+  "seed": 20261203,
+  "generatedAt": "2026-12-03T01:25:53.012Z",
+  "communities": [
+    {
+      "id": "cd_gx_001",
+      "name": "银河·临江府",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.0625,
+      "lat": 30.5388,
+      "builtYear": 2015,
+      "fees": {
+        "propertyFee": null,
+        "parkingMonthly": null,
+        "parkingMgmt": null,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_002",
+      "name": "锦城印象",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.955,
+      "lat": 30.7363,
+      "builtYear": 2011,
+      "fees": {
+        "propertyFee": 1.9,
+        "parkingMonthly": 295,
+        "parkingMgmt": 69,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_003",
+      "name": "青梧印象",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0688,
+      "lat": 30.601,
+      "builtYear": 2005,
+      "fees": {
+        "propertyFee": 2.3,
+        "parkingMonthly": 185,
+        "parkingMgmt": 72,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_004",
+      "name": "云帆新城",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.062,
+      "lat": 30.5432,
+      "builtYear": 2014,
+      "fees": {
+        "propertyFee": 3.1,
+        "parkingMonthly": 298,
+        "parkingMgmt": 110,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_005",
+      "name": "鹭鸣花园",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.0741,
+      "lat": 30.5559,
+      "builtYear": 2012,
+      "fees": {
+        "propertyFee": null,
+        "parkingMonthly": null,
+        "parkingMgmt": null,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_006",
+      "name": "华府·星河府",
+      "district": "高新区",
+      "area": "金融城",
+      "lng": 104.0636,
+      "lat": 30.5685,
+      "builtYear": 2011,
+      "fees": {
+        "propertyFee": 2.8,
+        "parkingMonthly": 224,
+        "parkingMgmt": 116,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_007",
+      "name": "城南·琥珀家园",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0925,
+      "lat": 30.5283,
+      "builtYear": 2016,
+      "fees": {
+        "propertyFee": 2.9,
+        "parkingMonthly": 266,
+        "parkingMgmt": 146,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_008",
+      "name": "拾光壹号院",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0692,
+      "lat": 30.5969,
+      "builtYear": 2012,
+      "fees": {
+        "propertyFee": 3.2,
+        "parkingMonthly": 191,
+        "parkingMgmt": 121,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_009",
+      "name": "青梧湾",
+      "district": "高新区",
+      "area": "金融城",
+      "lng": 104.0615,
+      "lat": 30.5685,
+      "builtYear": 2013,
+      "fees": {
+        "propertyFee": 3.3,
+        "parkingMonthly": 366,
+        "parkingMgmt": 83,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_010",
+      "name": "保利·琥珀小镇",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.0906,
+      "lat": 30.5514,
+      "builtYear": 2003,
+      "fees": {
+        "propertyFee": 1.1,
+        "parkingMonthly": 179,
+        "parkingMgmt": 94,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_011",
+      "name": "华润·临江星座",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.0601,
+      "lat": 30.5366,
+      "builtYear": 2011,
+      "fees": {
+        "propertyFee": null,
+        "parkingMonthly": null,
+        "parkingMgmt": null,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_012",
+      "name": "龙湖·鹭洲星座",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.0635,
+      "lat": 30.5414,
+      "builtYear": 2005,
+      "fees": {
+        "propertyFee": 1.1,
+        "parkingMonthly": 294,
+        "parkingMgmt": 140,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_013",
+      "name": "鹭鸣新城",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0776,
+      "lat": 30.5987,
+      "builtYear": 2005,
+      "fees": {
+        "propertyFee": 2.7,
+        "parkingMonthly": 413,
+        "parkingMgmt": 82,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_014",
+      "name": "云帆印象",
+      "district": "高新区",
+      "area": "金融城",
+      "lng": 104.0657,
+      "lat": 30.5713,
+      "builtYear": 2008,
+      "fees": {
+        "propertyFee": 1.6,
+        "parkingMonthly": 281,
+        "parkingMgmt": 108,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_015",
+      "name": "拾光·星河小镇",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.078,
+      "lat": 30.5516,
+      "builtYear": 2013,
+      "fees": {
+        "propertyFee": 2.1,
+        "parkingMonthly": 260,
+        "parkingMgmt": 76,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_016",
+      "name": "梧桐院",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0938,
+      "lat": 30.5327,
+      "builtYear": 2021,
+      "fees": {
+        "propertyFee": null,
+        "parkingMonthly": null,
+        "parkingMgmt": null,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_017",
+      "name": "鹭鸣·临江湾",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.0583,
+      "lat": 30.5335,
+      "builtYear": 2013,
+      "fees": {
+        "propertyFee": 2.1,
+        "parkingMonthly": 376,
+        "parkingMgmt": 105,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_018",
+      "name": "金茂·琥珀公寓",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0639,
+      "lat": 30.5922,
+      "builtYear": 2012,
+      "fees": {
+        "propertyFee": 3,
+        "parkingMonthly": 240,
+        "parkingMgmt": 113,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_019",
+      "name": "银河花园",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0921,
+      "lat": 30.5357,
+      "builtYear": 2017,
+      "fees": {
+        "propertyFee": 1.6,
+        "parkingMonthly": 266,
+        "parkingMgmt": 143,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_020",
+      "name": "金茂里",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.0742,
+      "lat": 30.5678,
+      "builtYear": 2012,
+      "fees": {
+        "propertyFee": 2.6,
+        "parkingMonthly": 435,
+        "parkingMgmt": 78,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_021",
+      "name": "华府新城",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0859,
+      "lat": 30.5195,
+      "builtYear": 2019,
+      "fees": {
+        "propertyFee": 1.9,
+        "parkingMonthly": 262,
+        "parkingMgmt": 137,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_022",
+      "name": "天府·临江新城",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.0714,
+      "lat": 30.5531,
+      "builtYear": 2005,
+      "fees": {
+        "propertyFee": 1.6,
+        "parkingMonthly": 209,
+        "parkingMgmt": 105,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_023",
+      "name": "蓝光壹号院",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.0835,
+      "lat": 30.5642,
+      "builtYear": 2014,
+      "fees": {
+        "propertyFee": 1.7,
+        "parkingMonthly": 268,
+        "parkingMgmt": 59,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_024",
+      "name": "龙湖新城",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0652,
+      "lat": 30.6016,
+      "builtYear": 2005,
+      "fees": {
+        "propertyFee": 2.6,
+        "parkingMonthly": 162,
+        "parkingMgmt": 131,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_025",
+      "name": "城南湾",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0985,
+      "lat": 30.529,
+      "builtYear": 2016,
+      "fees": {
+        "propertyFee": 1.4,
+        "parkingMonthly": 373,
+        "parkingMgmt": 118,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_026",
+      "name": "华府城邦",
+      "district": "高新区",
+      "area": "金融城",
+      "lng": 104.0598,
+      "lat": 30.5714,
+      "builtYear": 2014,
+      "fees": {
+        "propertyFee": 1.8,
+        "parkingMonthly": 314,
+        "parkingMgmt": 58,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_027",
+      "name": "中海家园",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.0588,
+      "lat": 30.5451,
+      "builtYear": 2014,
+      "fees": {
+        "propertyFee": 2.5,
+        "parkingMonthly": 437,
+        "parkingMgmt": 57,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_028",
+      "name": "锦城·云著星座",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0816,
+      "lat": 30.5287,
+      "builtYear": 2021,
+      "fees": {
+        "propertyFee": 3.4,
+        "parkingMonthly": 208,
+        "parkingMgmt": 121,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_029",
+      "name": "华府湾",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.083,
+      "lat": 30.555,
+      "builtYear": 2007,
+      "fees": {
+        "propertyFee": null,
+        "parkingMonthly": null,
+        "parkingMgmt": null,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_030",
+      "name": "招商壹号院",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0698,
+      "lat": 30.5944,
+      "builtYear": 2012,
+      "fees": {
+        "propertyFee": 3.4,
+        "parkingMonthly": 238,
+        "parkingMgmt": 57,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_031",
+      "name": "拾光·临江家园",
+      "district": "高新区",
+      "area": "金融城",
+      "lng": 104.0651,
+      "lat": 30.5668,
+      "builtYear": 2017,
+      "fees": {
+        "propertyFee": 3.6,
+        "parkingMonthly": 384,
+        "parkingMgmt": 134,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_032",
+      "name": "招商湾",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.948,
+      "lat": 30.7481,
+      "builtYear": 2012,
+      "fees": {
+        "propertyFee": 2,
+        "parkingMonthly": 293,
+        "parkingMgmt": 118,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_033",
+      "name": "锦城·月华新城",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0753,
+      "lat": 30.5977,
+      "builtYear": 2004,
+      "fees": {
+        "propertyFee": 1.3,
+        "parkingMonthly": 450,
+        "parkingMgmt": 140,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_034",
+      "name": "梧桐壹号院",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0713,
+      "lat": 30.6017,
+      "builtYear": 2009,
+      "fees": {
+        "propertyFee": 3.6,
+        "parkingMonthly": 387,
+        "parkingMgmt": 58,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_035",
+      "name": "蓝光府",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.0635,
+      "lat": 30.5403,
+      "builtYear": 2008,
+      "fees": {
+        "propertyFee": 2.5,
+        "parkingMonthly": 420,
+        "parkingMgmt": 136,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_036",
+      "name": "龙湖院",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.058,
+      "lat": 30.5493,
+      "builtYear": 2010,
+      "fees": {
+        "propertyFee": 2.9,
+        "parkingMonthly": 415,
+        "parkingMgmt": 84,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_037",
+      "name": "天府花园",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0739,
+      "lat": 30.6012,
+      "builtYear": 2008,
+      "fees": {
+        "propertyFee": 3.2,
+        "parkingMonthly": 212,
+        "parkingMgmt": 123,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_038",
+      "name": "华润星座",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.0802,
+      "lat": 30.5635,
+      "builtYear": 2011,
+      "fees": {
+        "propertyFee": 2.3,
+        "parkingMonthly": 374,
+        "parkingMgmt": 127,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_039",
+      "name": "万科新城",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9695,
+      "lat": 30.7471,
+      "builtYear": 2013,
+      "fees": {
+        "propertyFee": 1.5,
+        "parkingMonthly": 384,
+        "parkingMgmt": 63,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_040",
+      "name": "梧桐·听澜星座",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0828,
+      "lat": 30.5246,
+      "builtYear": 2013,
+      "fees": {
+        "propertyFee": 2.3,
+        "parkingMonthly": 191,
+        "parkingMgmt": 149,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_041",
+      "name": "中海·春晓公寓",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.068,
+      "lat": 30.5408,
+      "builtYear": 2013,
+      "fees": {
+        "propertyFee": 2.7,
+        "parkingMonthly": 250,
+        "parkingMgmt": 94,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_042",
+      "name": "拾光城邦",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0943,
+      "lat": 30.5261,
+      "builtYear": 2020,
+      "fees": {
+        "propertyFee": 2.3,
+        "parkingMonthly": 226,
+        "parkingMgmt": 122,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_043",
+      "name": "青梧花园",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.0693,
+      "lat": 30.5512,
+      "builtYear": 2012,
+      "fees": {
+        "propertyFee": 1.8,
+        "parkingMonthly": 305,
+        "parkingMgmt": 121,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_044",
+      "name": "保利·临江湾",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.0865,
+      "lat": 30.5504,
+      "builtYear": 2011,
+      "fees": {
+        "propertyFee": 2.4,
+        "parkingMonthly": 223,
+        "parkingMgmt": 125,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_045",
+      "name": "中海壹号院",
+      "district": "高新区",
+      "area": "金融城",
+      "lng": 104.0623,
+      "lat": 30.581,
+      "builtYear": 2011,
+      "fees": {
+        "propertyFee": 2,
+        "parkingMonthly": 379,
+        "parkingMgmt": 106,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_046",
+      "name": "云帆城邦",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0747,
+      "lat": 30.589,
+      "builtYear": 2002,
+      "fees": {
+        "propertyFee": 1.4,
+        "parkingMonthly": 168,
+        "parkingMgmt": 97,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_047",
+      "name": "龙湖·翠微花园",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0667,
+      "lat": 30.5904,
+      "builtYear": 2004,
+      "fees": {
+        "propertyFee": 1.4,
+        "parkingMonthly": 300,
+        "parkingMgmt": 69,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_048",
+      "name": "金茂城邦",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9531,
+      "lat": 30.7473,
+      "builtYear": 2009,
+      "fees": {
+        "propertyFee": 1.3,
+        "parkingMonthly": 434,
+        "parkingMgmt": 109,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_049",
+      "name": "锦城·月华里",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0982,
+      "lat": 30.5286,
+      "builtYear": 2015,
+      "fees": {
+        "propertyFee": 2.9,
+        "parkingMonthly": 232,
+        "parkingMgmt": 120,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_050",
+      "name": "保利郡",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.057,
+      "lat": 30.5418,
+      "builtYear": 2010,
+      "fees": {
+        "propertyFee": 2.5,
+        "parkingMonthly": 305,
+        "parkingMgmt": 91,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_051",
+      "name": "梧桐家园",
+      "district": "高新区",
+      "area": "金融城",
+      "lng": 104.0557,
+      "lat": 30.5811,
+      "builtYear": 2011,
+      "fees": {
+        "propertyFee": 2,
+        "parkingMonthly": 255,
+        "parkingMgmt": 114,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_052",
+      "name": "青梧·望山印象",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0683,
+      "lat": 30.5889,
+      "builtYear": 2008,
+      "fees": {
+        "propertyFee": 2.4,
+        "parkingMonthly": 404,
+        "parkingMgmt": 139,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_053",
+      "name": "天府院",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.967,
+      "lat": 30.737,
+      "builtYear": 2019,
+      "fees": {
+        "propertyFee": 1.4,
+        "parkingMonthly": 194,
+        "parkingMgmt": 77,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_054",
+      "name": "招商府",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9638,
+      "lat": 30.756,
+      "builtYear": 2013,
+      "fees": {
+        "propertyFee": 1.7,
+        "parkingMonthly": 381,
+        "parkingMgmt": 51,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_055",
+      "name": "云帆·听澜印象",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.079,
+      "lat": 30.5634,
+      "builtYear": 2005,
+      "fees": {
+        "propertyFee": 0.9,
+        "parkingMonthly": 306,
+        "parkingMgmt": 87,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_056",
+      "name": "华府印象",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9646,
+      "lat": 30.7392,
+      "builtYear": 2017,
+      "fees": {
+        "propertyFee": 1.6,
+        "parkingMonthly": 395,
+        "parkingMgmt": 116,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_057",
+      "name": "梧桐公馆",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0664,
+      "lat": 30.6022,
+      "builtYear": 2007,
+      "fees": {
+        "propertyFee": 1.7,
+        "parkingMonthly": 341,
+        "parkingMgmt": 99,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_058",
+      "name": "保利小镇",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0813,
+      "lat": 30.5261,
+      "builtYear": 2016,
+      "fees": {
+        "propertyFee": null,
+        "parkingMonthly": null,
+        "parkingMgmt": null,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_059",
+      "name": "华润·云著府",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9676,
+      "lat": 30.7394,
+      "builtYear": 2018,
+      "fees": {
+        "propertyFee": 2.2,
+        "parkingMonthly": 419,
+        "parkingMgmt": 98,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_060",
+      "name": "拾光花园",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9654,
+      "lat": 30.7545,
+      "builtYear": 2013,
+      "fees": {
+        "propertyFee": 1.9,
+        "parkingMonthly": 299,
+        "parkingMgmt": 69,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_061",
+      "name": "华府院",
+      "district": "高新区",
+      "area": "金融城",
+      "lng": 104.0674,
+      "lat": 30.5789,
+      "builtYear": 2011,
+      "fees": {
+        "propertyFee": 3.3,
+        "parkingMonthly": 379,
+        "parkingMgmt": 82,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_062",
+      "name": "招商新城",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0654,
+      "lat": 30.6018,
+      "builtYear": 2011,
+      "fees": {
+        "propertyFee": 2.2,
+        "parkingMonthly": 180,
+        "parkingMgmt": 51,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_063",
+      "name": "鹭鸣府",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9634,
+      "lat": 30.7514,
+      "builtYear": 2006,
+      "fees": {
+        "propertyFee": 1,
+        "parkingMonthly": 153,
+        "parkingMgmt": 121,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_064",
+      "name": "拾光·临江院",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.081,
+      "lat": 30.5566,
+      "builtYear": 2006,
+      "fees": {
+        "propertyFee": 2,
+        "parkingMonthly": 219,
+        "parkingMgmt": 80,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_065",
+      "name": "蓝光院",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9471,
+      "lat": 30.7559,
+      "builtYear": 2010,
+      "fees": {
+        "propertyFee": 1,
+        "parkingMonthly": 441,
+        "parkingMgmt": 65,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_066",
+      "name": "梧桐星座",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0974,
+      "lat": 30.5308,
+      "builtYear": 2014,
+      "fees": {
+        "propertyFee": null,
+        "parkingMonthly": null,
+        "parkingMgmt": null,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_067",
+      "name": "万科·听澜星座",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9511,
+      "lat": 30.7561,
+      "builtYear": 2017,
+      "fees": {
+        "propertyFee": 1.5,
+        "parkingMonthly": 366,
+        "parkingMgmt": 116,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_068",
+      "name": "金茂·星河新城",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9484,
+      "lat": 30.7461,
+      "builtYear": 2012,
+      "fees": {
+        "propertyFee": 1,
+        "parkingMonthly": 344,
+        "parkingMgmt": 76,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_069",
+      "name": "鹭鸣小镇",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.0782,
+      "lat": 30.5538,
+      "builtYear": 2009,
+      "fees": {
+        "propertyFee": 1.8,
+        "parkingMonthly": 322,
+        "parkingMgmt": 149,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_070",
+      "name": "拾光府",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.0623,
+      "lat": 30.5457,
+      "builtYear": 2008,
+      "fees": {
+        "propertyFee": 1.9,
+        "parkingMonthly": 372,
+        "parkingMgmt": 137,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_071",
+      "name": "保利家园",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9531,
+      "lat": 30.7487,
+      "builtYear": 2019,
+      "fees": {
+        "propertyFee": 2.1,
+        "parkingMonthly": 431,
+        "parkingMgmt": 140,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_072",
+      "name": "城南·琥珀新城",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0916,
+      "lat": 30.5286,
+      "builtYear": 2015,
+      "fees": {
+        "propertyFee": 2.4,
+        "parkingMonthly": 449,
+        "parkingMgmt": 89,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_073",
+      "name": "万科·临江郡",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.0742,
+      "lat": 30.5506,
+      "builtYear": 2012,
+      "fees": {
+        "propertyFee": 1.4,
+        "parkingMonthly": 196,
+        "parkingMgmt": 144,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_074",
+      "name": "银河·星河府",
+      "district": "高新区",
+      "area": "金融城",
+      "lng": 104.0654,
+      "lat": 30.5733,
+      "builtYear": 2016,
+      "fees": {
+        "propertyFee": 3,
+        "parkingMonthly": 401,
+        "parkingMgmt": 123,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_075",
+      "name": "银河院",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9526,
+      "lat": 30.746,
+      "builtYear": 2014,
+      "fees": {
+        "propertyFee": 1.8,
+        "parkingMonthly": 422,
+        "parkingMgmt": 64,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_076",
+      "name": "鹭鸣印象",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0828,
+      "lat": 30.5338,
+      "builtYear": 2019,
+      "fees": {
+        "propertyFee": 3.1,
+        "parkingMonthly": 270,
+        "parkingMgmt": 132,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_077",
+      "name": "鹭鸣里",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.0776,
+      "lat": 30.5611,
+      "builtYear": 2009,
+      "fees": {
+        "propertyFee": 1.8,
+        "parkingMonthly": 291,
+        "parkingMgmt": 129,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_078",
+      "name": "天府城邦",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0637,
+      "lat": 30.603,
+      "builtYear": 2009,
+      "fees": {
+        "propertyFee": 2.5,
+        "parkingMonthly": 305,
+        "parkingMgmt": 143,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_079",
+      "name": "天府星座",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.0673,
+      "lat": 30.5454,
+      "builtYear": 2006,
+      "fees": {
+        "propertyFee": 2,
+        "parkingMonthly": 190,
+        "parkingMgmt": 122,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_080",
+      "name": "招商·春晓郡",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9676,
+      "lat": 30.7426,
+      "builtYear": 2019,
+      "fees": {
+        "propertyFee": 1.7,
+        "parkingMonthly": 320,
+        "parkingMgmt": 76,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_081",
+      "name": "天府·临江府",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.0673,
+      "lat": 30.5463,
+      "builtYear": 2013,
+      "fees": {
+        "propertyFee": 3,
+        "parkingMonthly": 440,
+        "parkingMgmt": 104,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_082",
+      "name": "华润公馆",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0763,
+      "lat": 30.602,
+      "builtYear": 2012,
+      "fees": {
+        "propertyFee": 2.4,
+        "parkingMonthly": 244,
+        "parkingMgmt": 84,
+        "confidence": 0.6,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_083",
+      "name": "华润府",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.086,
+      "lat": 30.5338,
+      "builtYear": 2015,
+      "fees": {
+        "propertyFee": 2.8,
+        "parkingMonthly": 154,
+        "parkingMgmt": 54,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_084",
+      "name": "拾光·临江公馆",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0703,
+      "lat": 30.5949,
+      "builtYear": 2009,
+      "fees": {
+        "propertyFee": 2.4,
+        "parkingMonthly": 168,
+        "parkingMgmt": 77,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_085",
+      "name": "万科·星河公寓",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0813,
+      "lat": 30.5194,
+      "builtYear": 2013,
+      "fees": {
+        "propertyFee": 1.8,
+        "parkingMonthly": 352,
+        "parkingMgmt": 136,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_086",
+      "name": "锦城府",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0939,
+      "lat": 30.5197,
+      "builtYear": 2015,
+      "fees": {
+        "propertyFee": 1.8,
+        "parkingMonthly": 229,
+        "parkingMgmt": 86,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_087",
+      "name": "拾光·星河新城",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9689,
+      "lat": 30.7513,
+      "builtYear": 2010,
+      "fees": {
+        "propertyFee": 1.4,
+        "parkingMonthly": 425,
+        "parkingMgmt": 98,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_088",
+      "name": "锦城·春晓府",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0649,
+      "lat": 30.6029,
+      "builtYear": 2006,
+      "fees": {
+        "propertyFee": null,
+        "parkingMonthly": null,
+        "parkingMgmt": null,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_089",
+      "name": "鹭鸣湾",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9633,
+      "lat": 30.7523,
+      "builtYear": 2010,
+      "fees": {
+        "propertyFee": 2,
+        "parkingMonthly": 387,
+        "parkingMgmt": 143,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_090",
+      "name": "龙湖公寓",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0623,
+      "lat": 30.597,
+      "builtYear": 2009,
+      "fees": {
+        "propertyFee": 2.7,
+        "parkingMonthly": 392,
+        "parkingMgmt": 106,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_091",
+      "name": "云帆·月华壹号院",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.0736,
+      "lat": 30.5572,
+      "builtYear": 2007,
+      "fees": {
+        "propertyFee": 1,
+        "parkingMonthly": 176,
+        "parkingMgmt": 73,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_092",
+      "name": "锦城家园",
+      "district": "高新区",
+      "area": "站南",
+      "lng": 104.0654,
+      "lat": 30.5926,
+      "builtYear": 2008,
+      "fees": {
+        "propertyFee": 1.9,
+        "parkingMonthly": 370,
+        "parkingMgmt": 73,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_093",
+      "name": "龙湖·望山小镇",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.0866,
+      "lat": 30.5537,
+      "builtYear": 2008,
+      "fees": {
+        "propertyFee": 1.8,
+        "parkingMonthly": 272,
+        "parkingMgmt": 73,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_094",
+      "name": "保利·春晓郡",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.097,
+      "lat": 30.5207,
+      "builtYear": 2018,
+      "fees": {
+        "propertyFee": 1.7,
+        "parkingMonthly": 153,
+        "parkingMgmt": 120,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_095",
+      "name": "龙湖·望山壹号院",
+      "district": "高新区",
+      "area": "中和",
+      "lng": 104.0917,
+      "lat": 30.5566,
+      "builtYear": 2011,
+      "fees": {
+        "propertyFee": 2.1,
+        "parkingMonthly": 189,
+        "parkingMgmt": 118,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_096",
+      "name": "招商·云著城邦",
+      "district": "高新区",
+      "area": "西部园区",
+      "lng": 103.9649,
+      "lat": 30.7353,
+      "builtYear": 2017,
+      "fees": {
+        "propertyFee": 1.8,
+        "parkingMonthly": 434,
+        "parkingMgmt": 109,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_097",
+      "name": "保利城邦",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.0523,
+      "lat": 30.5418,
+      "builtYear": 2013,
+      "fees": {
+        "propertyFee": 1.7,
+        "parkingMonthly": 304,
+        "parkingMgmt": 148,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_098",
+      "name": "中海院",
+      "district": "高新区",
+      "area": "新川",
+      "lng": 104.0948,
+      "lat": 30.5356,
+      "builtYear": 2020,
+      "fees": {
+        "propertyFee": 3.5,
+        "parkingMonthly": 410,
+        "parkingMgmt": 150,
+        "confidence": 0.3,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_099",
+      "name": "蓝光公馆",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.0655,
+      "lat": 30.5448,
+      "builtYear": 2006,
+      "fees": {
+        "propertyFee": 1.2,
+        "parkingMonthly": 416,
+        "parkingMgmt": 57,
+        "confidence": 0.4,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd_gx_100",
+      "name": "天府里",
+      "district": "高新区",
+      "area": "大源",
+      "lng": 104.0536,
+      "lat": 30.5516,
+      "builtYear": 2011,
+      "fees": {
+        "propertyFee": 1.9,
+        "parkingMonthly": 291,
+        "parkingMgmt": 129,
+        "confidence": 0.5,
+        "sources": [
+          {
+            "type": "seed",
+            "date": "2026-12",
+            "ref": "虚构演示数据 scripts/generate-seed.ts"
+          }
+        ]
+      }
+    }
+  ]
+}

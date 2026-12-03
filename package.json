@@ -1,0 +1,30 @@
+{
+  "name": "liveindex",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "LiveIndex —— 免费开源的成都小区宜居指数地图（M0：高新区原型）",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:data": "tsx scripts/build-data.ts",
+    "test": "tsx scripts/test-scoring.ts",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
