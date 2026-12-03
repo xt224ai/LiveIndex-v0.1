@@ -1,5 +1,8 @@
 import type { Bucket, Fees } from './types';
 
+/** 分位指数可用所需的最小费用样本数 */
+export const MIN_FEE_SAMPLE = 30;
+
 type FeeLike = Pick<Fees, 'propertyFee' | 'parkingMonthly' | 'parkingMgmt'>;
 
 /** 是否具备计算硬性成本的基本数据（至少有物业费） */

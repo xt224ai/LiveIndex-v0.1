@@ -10,5 +10,8 @@ dist/
 .npm-cache/
 .pnpm-store/
 
+# tsx 运行脚本时的临时目录
+scripts/.*.tmpdir/
+
 *.log
 .DS_Store

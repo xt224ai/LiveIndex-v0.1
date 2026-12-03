@@ -22,7 +22,7 @@ export function Legend() {
         <i className="li-b-na" />
         数据不足
       </span>
-      <small>相对排名 · 演示数据</small>
+      <small>全市相对排名</small>
     </div>
   );
 }

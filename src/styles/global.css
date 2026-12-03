@@ -762,9 +762,80 @@ a {
   font-weight: 700;
 }
 
+.quota-chip.ok {
+  color: var(--c-great);
+}
+
 .err {
   color: var(--c-poor);
   font-weight: 700;
+}
+
+/* ── 聚合气泡 ── */
+.li-cluster {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--c-good));
+  color: #fff;
+  font-weight: 900;
+  font-size: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ── 贡献 CTA（无费用数据的小区） ── */
+.cta {
+  border: 2px dashed var(--accent);
+  background: var(--accent-soft);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cta b {
+  font-size: 14px;
+}
+
+.cta p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.cta-btn {
+  align-self: flex-start;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.cta-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* ── 数据来源列表 ── */
+.sources {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.sources b {
+  font-size: 12px;
+}
+
+.sources .chip {
+  align-self: flex-start;
 }
 
 /* ── 移动端 ── */

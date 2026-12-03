@@ -21,33 +21,33 @@ export interface Fees {
 export interface Community {
   id: string;
   name: string;
-  district: string;
-  /** 板块 */
-  area: string;
+  district: string | null;
+  /** 板块（待众包补充） */
+  area: string | null;
   /** GCJ-02 坐标（高德） */
   lng: number;
   lat: number;
-  builtYear: number;
+  builtYear: number | null;
   fees: Fees;
 }
 
-export interface DistrictStats {
+export interface CityStats {
   /** 小区总数 */
   count: number;
   /** 有费用数据的小区数 */
   withFees: number;
-  /** 月均硬性支出的 10 / 90 分位（默认口径：90㎡ + 车位） */
-  p10: number;
-  p90: number;
-  median: number;
+  /** 月均硬性支出的 10 / 90 分位（默认口径：90㎡ + 车位）；样本不足时为 null */
+  p10: number | null;
+  p90: number | null;
+  median: number | null;
 }
 
-export interface DistrictData {
-  district: string;
+export interface CityData {
+  city: string;
   generatedAt: string;
-  /** 演示（虚构）数据标记 */
-  demo: boolean;
-  stats: DistrictStats;
+  /** 数据来源署名（ODbL 要求） */
+  attribution: string;
+  stats: CityStats;
   communities: Community[];
 }
 

@@ -7,11 +7,12 @@ import { SettingsPanel } from './components/SettingsPanel';
 import { DAILY_QUOTA, DATA_URL } from './config';
 import { useTodayCalls } from './quota/tracker';
 import { useSettings } from './state/settings';
+import { MIN_FEE_SAMPLE } from './scoring';
 import { THEMES } from './themes';
-import type { Community, DistrictData } from './types';
+import type { CityData, Community } from './types';
 
 export default function App() {
-  const [data, setData] = useState<DistrictData | null>(null);
+  const [data, setData] = useState<CityData | null>(null);
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [selected, setSelected] = useState<Community | null>(null);
   const [showSettings, setShowSettings] = useState(false);
@@ -23,7 +24,7 @@ export default function App() {
     fetch(DATA_URL)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json() as Promise<DistrictData>;
+        return r.json() as Promise<CityData>;
       })
       .then(setData)
       .catch((e: Error) => setLoadErr(`数据加载失败：${e.message}`));
@@ -35,6 +36,8 @@ export default function App() {
     const idx = THEMES.findIndex((t) => t.id === settings.theme);
     update({ theme: THEMES[(idx + 1) % THEMES.length].id });
   };
+
+  const scoringReady = (data?.stats.withFees ?? 0) >= MIN_FEE_SAMPLE;
 
   return (
     <div className="app">
@@ -74,13 +77,20 @@ export default function App() {
         <span className={loadErr ? 'err' : ''}>
           {loadErr
             ?? (data
-              ? `高新区演示集 · ${data.stats.count} 个小区（${data.stats.withFees} 个含费用数据）`
+              ? `成都 · ${data.stats.count} 个小区 · 费用数据 ${data.stats.withFees} 条`
               : '数据加载中…')}
+        </span>
+        <span className={scoringReady ? 'quota-chip ok' : 'quota-chip'}>
+          {scoringReady
+            ? `💰 指数已激活（样本 ${data?.stats.withFees}）`
+            : `💰 样本积累中 ${data?.stats.withFees ?? 0}/${MIN_FEE_SAMPLE}`}
         </span>
         <span className="quota-chip" title="浏览器本地统计，实际配额以高德控制台为准">
           🗺️ 今日 {calls.toLocaleString('zh-CN')} / {DAILY_QUOTA.toLocaleString('zh-CN')}
         </span>
-        <span className="dim">开源 MIT · 数据 CC BY-SA 4.0</span>
+        <span className="dim" title={data?.attribution ?? ''}>
+          © OpenStreetMap · 开源 MIT · 数据 ODbL
+        </span>
       </footer>
     </div>
   );

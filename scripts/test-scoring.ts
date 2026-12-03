@@ -1,5 +1,26 @@
 import { strict as assert } from 'node:assert';
+import { wgs84ToGcj02 } from '../src/coords';
 import { bucketOf, hardCostScore, monthlyHardCost, percentile } from '../src/scoring';
+
+// ── wgs84ToGcj02 ──
+// 公开用例：北京 (116.404, 39.915) → (116.410244, 39.916404)
+{
+  const [lng, lat] = wgs84ToGcj02(116.404, 39.915);
+  assert.ok(Math.abs(lng - 116.410244) < 1e-3, `gcj lng: ${lng}`);
+  assert.ok(Math.abs(lat - 39.916404) < 1e-3, `gcj lat: ${lat}`);
+}
+// 成都范围内的偏移应为小量（数百米，<0.01°）
+{
+  const [lng, lat] = wgs84ToGcj02(104.06, 30.66);
+  assert.ok(Math.abs(lng - 104.06) < 0.01 && Math.abs(lat - 30.66) < 0.01, '成都偏移量异常');
+  assert.ok(lng !== 104.06 || lat !== 30.66, '成都范围内应有偏移');
+}
+// 中国范围外原样返回
+{
+  const [lng, lat] = wgs84ToGcj02(-0.1276, 51.5072);
+  assert.equal(lng, -0.1276);
+  assert.equal(lat, 51.5072);
+}
 
 // ── monthlyHardCost ──
 assert.equal(monthlyHardCost({ propertyFee: 2, parkingMonthly: 300, parkingMgmt: 100 }, 90, true), 580);
@@ -33,4 +54,4 @@ assert.equal(bucketOf(4), 'mid');
 assert.equal(bucketOf(3.9), 'poor');
 assert.equal(bucketOf(0), 'poor');
 
-console.log('✔ scoring tests passed');
+console.log('✔ scoring + coords tests passed');

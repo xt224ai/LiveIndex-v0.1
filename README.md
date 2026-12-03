@@ -2,16 +2,14 @@
 
 > 免费开源的成都小区宜居指数地图 —— 搜一个小区，看它的「硬性成本指数」；通勤指数在路上。
 
-**⚠️ M0 阶段声明**：当前地图上的小区名称与费用均为**虚构演示数据**（由脚本确定性生成），仅用于跑通产品与数据管线，不代表任何真实小区。真实数据将在后续版本通过合规来源与众包接入。
+## 现状（M1）
 
-## 功能（M0 原型）
-
-- 🗺️ 高新区 100 个演示小区：地图点选、名称 / 板块搜索
-- 💰 硬性成本指数（0–10）：`物业费 × 面积 + 车位月租 + 车位管理费` → 全市分位归一
-- 🎨 三套动漫风主题：薄荷奶盖 / 樱花软糖 / 星夜导航（顶栏一键切换）
-- ⚙️ 口径可调：建筑面积、是否计入车位费用（设置面板）
-- 📊 高德免费配额的本地调用统计（底部状态栏 + 设置面板）
-- 🧮 计算过程全程可见（详情卡「怎么算的？」）
+- 🗺️ **全成都小区清单**：来自 OpenStreetMap 开放数据（`pnpm run crawl:osm` 爬取），地图聚合渲染、全市搜索、点选查看
+- 💰 **硬性成本指数**：口径已就绪，**等费用数据激活**——物业费/车位费靠众包，满 30 条样本全市分位指数自动点亮
+- 🤝 **众包流程**：详情卡「补充数据」直达预填 Issue；`data/contributions.jsonl` + 构建管线合并
+- 🎨 三套动漫风主题（默认：薄荷奶盖）
+- 📊 高德免费配额的本地调用统计（状态栏 + 设置面板）
+- 🚀 GitHub Actions CI + Pages 部署工作流已就绪
 
 ## 快速开始
 
@@ -19,20 +17,21 @@
 
 ```bash
 pnpm install        # 或 npm install
-pnpm build:data     # 生成演示数据（仓库已含产物，可跳过）
+pnpm run crawl:osm  # 爬取 OSM 小区清单（产物已随仓库提交，可跳过）
+pnpm run build:data # OSM 清单 + 众包贡献 → public/data/chengdu.json
 pnpm dev            # 打开 http://localhost:5173
 ```
 
 其他命令：
 
 ```bash
-pnpm test           # 指数计算单元测试
+pnpm test           # 指数计算 + 坐标转换单元测试
 pnpm build          # 类型检查 + 生产构建（产物在 dist/）
 ```
 
 ## 高德地图 Key 配置
 
-本项目地图使用[高德开放平台](https://console.amap.com) JS API（个人开发者免费配额）：
+地图使用[高德开放平台](https://console.amap.com) JS API（个人开发者免费配额，当前 150,000 次/日）：
 
 1. 复制 `.env.example` 为 `.env.local`
 2. 填入你的 JS API Key（**Web端(JS API)** 类型）
@@ -40,9 +39,16 @@ pnpm build          # 类型检查 + 生产构建（产物在 dist/）
 
 排障：
 
-- 若地图加载失败，先确认 Key 类型为「Web端(JS API)」、控制台域名白名单包含 `localhost`
-- 默认使用 JS API **1.4.15**（仅需 Key）；如需 2.0，在 `.env.local` 设置 `VITE_AMAP_VERSION=2.0` 并填写控制台安全密钥 `VITE_AMAP_SECURITY_CODE`
-- 页面右下角与设置面板会展示**本地统计**的当日调用量（当前免费配额 150,000 次/日，以高德控制台为准）
+- 若地图加载失败，确认 Key 类型为「Web端(JS API)」、控制台域名白名单包含 `localhost`
+- 默认使用 JS API **1.4.15**（仅需 Key）；如需 2.0，在 `.env.local` 设置 `VITE_AMAP_VERSION=2.0` 并填写安全密钥 `VITE_AMAP_SECURITY_CODE`
+- 页面展示的调用量为**浏览器本地统计**，精确配额以高德控制台为准
+
+## 部署到 GitHub Pages
+
+1. 仓库 Settings → Pages → Source 选 **GitHub Actions**
+2. Settings → Secrets and variables → Actions 添加 `VITE_AMAP_KEY`
+3. 推送到 `main`：`deploy-pages.yml` 自动构建发布
+4. 记得把 `src/config.ts` 与 Issue 模板里的 `REPO_URL` 换成真实仓库地址
 
 ## 指数口径
 
@@ -53,50 +59,56 @@ H = 物业费(元/㎡·月) × 面积(默认 90㎡) + 车位月租 + 车位管�
 ```
 
 - H ≤ 全市 P10 → 10 分；H ≥ P90 → 0 分；中间线性
-- 数据不足的小区不参与分位池，显示「数据不足」
-- 指数是**相对排名**，不是绝对结论；口径、样本量、更新时间在详情卡中全程可见
+- 数据不足的小区不参与分位池；**费用样本 < 30 条时不打分**（避免小样本失真），只展示绝对支出
+- 指数是**相对排名**，不是绝对结论；口径、样本量全程在详情卡可见
 
 ### 通勤指数（M2 计划）
 
-选定上班地点后计算地铁 / 驾车 / 电瓶车三种通勤时间：≤20 分钟满分，≥60 分钟 0 分，并在地图上高亮 20 / 30 / 60 分钟通勤圈。
+选定上班地点后计算地铁 / 驾车 / 电瓶车通勤时间：≤20 分钟满分，≥60 分钟 0 分，并高亮 20 / 30 / 60 分钟通勤圈。
 
-## 数据管线
+## 数据与众包
 
 ```
-scripts/generate-seed.ts  → data/seed-gaoxin.json    虚构种子（确定性随机，可复现）
-scripts/build-data.ts     → public/data/gaoxin.json  分位统计 + 前端静态数据
+scripts/crawl-osm.ts        → data/raw-osm/chengdu.json   OSM 住宅区清单（WGS-84 → GCJ-02）
+data/contributions.jsonl    → 众包费用提交（每行一条，见 CONTRIBUTING.md）
+scripts/build-data.ts       → public/data/chengdu.json   合并 + 全市统计，随仓库发布
 ```
 
-前端为纯静态站（计划部署 GitHub Pages），数据更新 = 重新构建发布。真实数据来源与众包流程见 [DESIGN.md](DESIGN.md)。
+- 小区清单与坐标：© OpenStreetMap contributors（ODbL）
+- 费用数据：用户众包（每条带来源与时间，新覆盖旧）
+- 想更全的小区清单（含区县/板块划分）？在高德控制台再建一个 **Web服务** 类型的 Key 跑 `scripts/crawl-amap.ts`（规划中）即可增强
+- 设计全貌见 [DESIGN.md](DESIGN.md)，参与方式见 [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## 项目结构
 
 ```
 src/
-  components/    地图 / 搜索 / 详情卡 / 设置 / 图例
+  components/    地图（聚合渲染）/ 搜索 / 详情卡 / 设置 / 图例
   state/         用户设置（localStorage 持久化）
   amap/          高德 JS API 加载器
   quota/         配额本地统计
   scoring.ts     指数计算（与数据管线、测试共享）
+  coords.ts      WGS-84 → GCJ-02 坐标转换
   styles/        三主题样式
-scripts/         数据管线与测试
-data/            种子数据
-public/data/     构建产物（随仓库发布）
+scripts/         数据管线（爬取 / 构建 / 测试）
+data/            原始数据与众包贡献
+public/data/     构建产物（随仓库发布，Pages 直接可用）
 ```
 
 ## 路线图
 
 - [x] M0 原型：高新区演示数据 + 硬性成本指数 + 三主题
-- [ ] M1 全成都小区清单 + 分位指数 + 众包流程（GitHub Issue 模板）
+- [x] M1 全城：OSM 全市小区清单 + 全市搜索 + 众包流程 + CI/Pages
+- [ ] M1.5 众包启动：首批真实费用数据（从你开始！）
 - [ ] M2 通勤指数：目的地 + 地铁/驾车/电瓶车 + 通勤圈着色
-- [ ] M3 发布：真实数据、动漫风插画打磨、上线推广
+- [ ] M3 发布：数据打磨、动漫风插画、上线推广
 
 ## 参与贡献
 
-发现数据问题或想补充小区费用？M1 开放数据 Issue 模板后欢迎提交，当前可先开普通 Issue 讨论。
+发现数据问题或想补充小区费用？见 [CONTRIBUTING.md](CONTRIBUTING.md)——30 秒就能提交一条。
 
 ## 许可证
 
 - 代码：MIT
-- 数据：CC BY-SA 4.0
+- 数据：ODbL 1.0（含 © OpenStreetMap 派生数据与众包贡献）
 - 地图底图与路线规划：© 高德开放平台（免费配额），适用其平台条款

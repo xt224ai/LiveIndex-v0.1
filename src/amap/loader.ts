@@ -1,6 +1,6 @@
 declare global {
   interface Window {
-    /** 高德 JS API 注入的全局对象（官方未提供 TS 类型，M0 阶段以 any 过渡） */
+    /** 高德 JS API 注入的全局对象（官方未提供 TS 类型，以 any 过渡） */
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     AMap?: any;
     _AMapSecurityConfig?: { securityJsCode: string };
@@ -17,9 +17,15 @@ let loading: Promise<AMapNS> | null = null;
  * 动态加载高德 JS API（带去重）。
  * - 1.4.15：仅需 Key
  * - 2.0：需要安全密钥（jscode），通过 _AMapSecurityConfig 注入
+ * plugins 形如 ['AMap.MarkerClusterer']，按需加载官方插件。
  * 失败原因会以中文写进 Error message，直接展示给用户。
  */
-export function loadAMap(key: string, version: string, securityCode: string): Promise<AMapNS> {
+export function loadAMap(
+  key: string,
+  version: string,
+  securityCode: string,
+  plugins: string[] = [],
+): Promise<AMapNS> {
   if (window.AMap) return Promise.resolve(window.AMap);
   if (loading) return loading;
 
@@ -34,7 +40,9 @@ export function loadAMap(key: string, version: string, securityCode: string): Pr
 
     const script = document.createElement('script');
     script.async = true;
-    script.src = `https://webapi.amap.com/maps?v=${encodeURIComponent(version)}&key=${encodeURIComponent(key)}`;
+    let src = `https://webapi.amap.com/maps?v=${encodeURIComponent(version)}&key=${encodeURIComponent(key)}`;
+    if (plugins.length) src += `&plugin=${plugins.map(encodeURIComponent).join(',')}`;
+    script.src = src;
     script.onload = () => {
       if (window.AMap) resolve(window.AMap);
       else reject(new Error('高德 JS API 已加载但未注入全局对象：请确认 Key 类型为「Web端(JS API)」'));

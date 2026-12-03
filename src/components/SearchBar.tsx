@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { bucketOf, hardCostScore, monthlyHardCost } from '../scoring';
+import { MIN_FEE_SAMPLE, bucketOf, hardCostScore, monthlyHardCost } from '../scoring';
 import { useSettings } from '../state/settings';
-import type { Community, DistrictData } from '../types';
+import type { CityData, Community } from '../types';
 
 interface Props {
-  data: DistrictData | null;
+  data: CityData | null;
   onSelect: (c: Community) => void;
 }
 
@@ -19,23 +19,31 @@ export function SearchBar({ data, onSelect }: Props) {
   const [open, setOpen] = useState(false);
   const { settings } = useSettings();
 
+  const scoringReady = (data?.stats.withFees ?? 0) >= MIN_FEE_SAMPLE;
+
   const hits = useMemo<Hit[]>(() => {
     const kw = q.trim().toLowerCase();
     if (!kw || !data) return [];
     const list: Hit[] = [];
     for (const c of data.communities) {
       const name = c.name.toLowerCase();
-      if (!name.includes(kw) && !c.area.toLowerCase().includes(kw)) continue;
-      const h =
-        c.fees.propertyFee == null
-          ? null
-          : monthlyHardCost(c.fees, settings.areaSqm, settings.needParking);
-      const score = h == null ? null : hardCostScore(h, data.stats.p10, data.stats.p90);
+      if (!name.includes(kw)) continue;
+      const stats = data.stats;
+      let score: number | null = null;
+      if (
+        scoringReady &&
+        c.fees.propertyFee != null &&
+        stats.p10 != null &&
+        stats.p90 != null
+      ) {
+        const h = monthlyHardCost(c.fees, settings.areaSqm, settings.needParking);
+        score = hardCostScore(h, stats.p10, stats.p90);
+      }
       list.push({ c, score, rank: name.startsWith(kw) ? 0 : 1 });
     }
     list.sort((a, b) => a.rank - b.rank || a.c.name.length - b.c.name.length);
-    return list.slice(0, 8);
-  }, [q, data, settings.areaSqm, settings.needParking]);
+    return list.slice(0, 10);
+  }, [q, data, settings.areaSqm, settings.needParking, scoringReady]);
 
   const choose = (c: Community) => {
     onSelect(c);
@@ -47,7 +55,7 @@ export function SearchBar({ data, onSelect }: Props) {
     <div className="search">
       <input
         value={q}
-        placeholder="搜索小区名 / 板块…"
+        placeholder="搜索小区名（全成都）…"
         onChange={(e) => {
           setQ(e.target.value);
           setOpen(true);
@@ -69,7 +77,8 @@ export function SearchBar({ data, onSelect }: Props) {
                 </span>
                 <span className="name">{c.name}</span>
                 <span className="dim">
-                  {c.area} · {c.builtYear}年
+                  {c.district ?? '成都'}
+                  {c.builtYear ? ` · ${c.builtYear}年` : ''}
                 </span>
               </button>
             </li>

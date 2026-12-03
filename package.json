@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "build:data": "tsx scripts/build-data.ts",
+    "crawl:osm": "tsx scripts/crawl-osm.ts",
     "test": "tsx scripts/test-scoring.ts",
     "preview": "vite preview"
   },

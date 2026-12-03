@@ -12,11 +12,11 @@ export const AMAP_SECURITY_CODE: string =
 /** 高德免费日配额（以控制台为准；页面做本地调用统计展示） */
 export const DAILY_QUOTA = 150_000;
 
-export const DATA_URL = `${import.meta.env.BASE_URL}data/gaoxin.json`;
+export const DATA_URL = `${import.meta.env.BASE_URL}data/chengdu.json`;
 
-/** 成都高新区（GCJ-02 坐标） */
-export const DEFAULT_CENTER: [number, number] = [104.064, 30.556];
-export const DEFAULT_ZOOM = 13;
+/** 成都中心城区（GCJ-02 坐标） */
+export const DEFAULT_CENTER: [number, number] = [104.07, 30.63];
+export const DEFAULT_ZOOM = 11;
 
 /** TODO：建仓后替换为真实仓库地址 */
 export const REPO_URL = 'https://github.com/TODO/liveindex';

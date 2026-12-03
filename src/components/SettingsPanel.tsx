@@ -85,7 +85,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           <button type="button" className="ghost" onClick={reset}>
             恢复默认
           </button>
-          <span className="dim">MIT · 数据 CC BY-SA 4.0</span>
+          <span className="dim">MIT · 数据 ODbL（含 OSM）</span>
         </footer>
       </section>
     </div>
