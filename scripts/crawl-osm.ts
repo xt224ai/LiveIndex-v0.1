@@ -15,7 +15,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 const BBOX = { south: 30.42, west: 103.83, north: 30.93, east: 104.42 };
 const OUT_PATH = 'data/raw-osm/chengdu.json';
 const UA =
-  'LiveIndex-data-crawler/0.1 (open-source community index; https://github.com/TODO/liveindex)';
+  'LiveIndex-data-crawler/0.1 (open-source community index; https://github.com/xt224ai/LiveIndex-v0.1)';
 
 const ENDPOINTS = [
   'https://overpass.osm.jp/api/interpreter',

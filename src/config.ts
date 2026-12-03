@@ -19,4 +19,4 @@ export const DEFAULT_CENTER: [number, number] = [104.07, 30.63];
 export const DEFAULT_ZOOM = 11;
 
 /** TODO：建仓后替换为真实仓库地址 */
-export const REPO_URL = 'https://github.com/TODO/liveindex';
+export const REPO_URL = 'https://github.com/xt224ai/LiveIndex-v0.1';
