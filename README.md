@@ -4,9 +4,9 @@
 
 ## 现状（M1）
 
-- 🗺️ **全成都小区清单**：来自 OpenStreetMap 开放数据（`pnpm run crawl:osm` 爬取），地图聚合渲染、全市搜索、点选查看
-- 💰 **硬性成本指数**：口径已就绪，**等费用数据激活**——物业费/车位费靠众包，满 30 条样本全市分位指数自动点亮
-- 🤝 **众包流程**：详情卡「补充数据」直达预填 Issue；`data/contributions.jsonl` + 构建管线合并
+- 🗺️ **全成都小区清单**：来自 OpenStreetMap 开放数据（`pnpm run crawl:osm` 爬取）+ 安居客补充，地图聚合渲染、全市搜索、点选查看
+- 💰 **硬性成本指数**：**已带低置信度基线**——物业费来自安居客公开小区页（`pnpm run crawl:fees`，标记 `公开页面` 来源），众包提交可覆盖修正；满 30 条样本全市分位指数自动点亮
+- 🤝 **众包流程**：详情卡「补充数据」直达预填 Issue；`data/contributions.jsonl` + 构建管线合并（优先级：众包 > 房源页基线 > 无数据）
 - 🎨 三套动漫风主题（默认：薄荷奶盖）
 - 📊 高德免费配额的本地调用统计（状态栏 + 设置面板）
 - 🚀 GitHub Actions CI + Pages 部署工作流已就绪
@@ -16,10 +16,11 @@
 前置：Node.js ≥ 18（任一 Node 18+ 与 npm / pnpm 均可）
 
 ```bash
-pnpm install        # 或 npm install
-pnpm run crawl:osm  # 爬取 OSM 小区清单（产物已随仓库提交，可跳过）
-pnpm run build:data # OSM 清单 + 众包贡献 → public/data/chengdu.json
-pnpm dev            # 打开 http://localhost:5173
+pnpm install         # 或 npm install
+pnpm run crawl:osm   # 爬取 OSM 小区清单（产物已随仓库提交，可跳过）
+pnpm run crawl:fees  # 爬取安居客费用基线（产物已随仓库提交，可跳过；断点续跑）
+pnpm run build:data  # OSM + 安居客基线 + 众包贡献 → public/data/chengdu.json
+pnpm dev             # 打开 http://localhost:5173
 ```
 
 其他命令：
@@ -50,6 +51,16 @@ pnpm build          # 类型检查 + 生产构建（产物在 dist/）
 3. 推送到 `main`：`deploy-pages.yml` 自动构建发布
 4. 记得把 `src/config.ts` 与 Issue 模板里的 `REPO_URL` 换成真实仓库地址
 
+## 费用基线爬取说明（安居客）
+
+`pnpm run crawl:fees` 从安居客移动端公开小区页抓取物业费基线（robots.txt 允许通用抓取，脚本限速访问）。**注意**：高频请求会触发 58 反爬网关（图形验证码，IP 级）。脚本自带断点续跑与封锁识别；被拦时会打印解锁指引：
+
+1. 在浏览器打开 `https://m.anjuke.com/cd/xiaoqu/` 完成一次验证码，冷却几分钟后续跑
+2. 或从浏览器 F12 复制 Cookie，用 `ANJUKE_COOKIE="..." pnpm run crawl:fees` 注入会话
+3. 或等数小时后用慢速档续跑：`ANJUKE_DELAY=8 pnpm run crawl:fees`（间隔约 15–28 秒）
+
+相关环境变量：`ANJUKE_MAX`（单次详情抓取上限，默认 800）、`ANJUKE_DELAY`（间隔倍率）、`ANJUKE_COOKIE`（会话注入）。
+
 ## 指数口径
 
 ### 硬性成本指数（越高越省）
@@ -69,13 +80,15 @@ H = 物业费(元/㎡·月) × 面积(默认 90㎡) + 车位月租 + 车位管�
 ## 数据与众包
 
 ```
-scripts/crawl-osm.ts        → data/raw-osm/chengdu.json   OSM 住宅区清单（WGS-84 → GCJ-02）
-data/contributions.jsonl    → 众包费用提交（每行一条，见 CONTRIBUTING.md）
-scripts/build-data.ts       → public/data/chengdu.json   合并 + 全市统计，随仓库发布
+scripts/crawl-osm.ts          → data/raw-osm/chengdu.json    OSM 住宅区清单（WGS-84 → GCJ-02）
+scripts/crawl-fees-anjuke.ts  → data/raw-fees/anjuke.jsonl   安居客小区页费用基线（断点续跑）
+data/contributions.jsonl      → 众包费用提交（每行一条，见 CONTRIBUTING.md，优先级最高）
+scripts/build-data.ts         → public/data/chengdu.json    合并 + 全市统计，随仓库发布
 ```
 
 - 小区清单与坐标：© OpenStreetMap contributors（ODbL）
-- 费用数据：用户众包（每条带来源与时间，新覆盖旧）
+- 费用基线：安居客公开小区页（低置信度 `confidence 0.45`，可能过时；页面标注来源，欢迎通过 Issue 修正）
+- 众包提交：可查证来源的提交覆盖基线（每条带来源与时间）
 - 想更全的小区清单（含区县/板块划分）？在高德控制台再建一个 **Web服务** 类型的 Key 跑 `scripts/crawl-amap.ts`（规划中）即可增强
 - 设计全貌见 [DESIGN.md](DESIGN.md)，参与方式见 [CONTRIBUTING.md](CONTRIBUTING.md)
 

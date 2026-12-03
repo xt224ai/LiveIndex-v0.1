@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert';
-import { wgs84ToGcj02 } from '../src/coords';
+import { bd09ToGcj02, wgs84ToGcj02 } from '../src/coords';
 import { bucketOf, hardCostScore, monthlyHardCost, percentile } from '../src/scoring';
 
 // ── wgs84ToGcj02 ──
@@ -20,6 +20,14 @@ import { bucketOf, hardCostScore, monthlyHardCost, percentile } from '../src/sco
   const [lng, lat] = wgs84ToGcj02(-0.1276, 51.5072);
   assert.equal(lng, -0.1276);
   assert.equal(lat, 51.5072);
+}
+
+// ── bd09ToGcj02 ──
+// 百度 → 高德：应比百度坐标偏西偏南约 0.004–0.008°
+{
+  const [lng, lat] = bd09ToGcj02(104.065, 30.66);
+  assert.ok(lng < 104.0645 && lng > 104.056, `bd→gcj lng: ${lng}`);
+  assert.ok(lat < 30.6595 && lat > 30.652, `bd→gcj lat: ${lat}`);
 }
 
 // ── monthlyHardCost ──

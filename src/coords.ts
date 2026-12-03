@@ -44,6 +44,15 @@ export function wgs84ToGcj02(lng: number, lat: number): [number, number] {
   return [round6(lng + dLng), round6(lat + dLat)];
 }
 
+/** BD-09（百度）→ GCJ-02（高德）。通用近似公式。 */
+export function bd09ToGcj02(bdLng: number, bdLat: number): [number, number] {
+  const x = bdLng - 0.0065;
+  const y = bdLat - 0.006;
+  const z = Math.sqrt(x * x + y * y) - 0.00002 * Math.sin((y * PI * 3000.0) / 180.0);
+  const theta = Math.atan2(y, x) - 0.000003 * Math.cos((x * PI * 3000.0) / 180.0);
+  return [round6(z * Math.cos(theta)), round6(z * Math.sin(theta))];
+}
+
 function round6(v: number): number {
   return Math.round(v * 1e6) / 1e6;
 }
