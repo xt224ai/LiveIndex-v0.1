@@ -1,6 +1,76 @@
 import { strict as assert } from 'node:assert';
 import { bd09ToGcj02, wgs84ToGcj02 } from '../src/coords';
+import {
+  commuteScoreOf,
+  estimateMinutes,
+  haversineKm,
+  ringRadiusKm,
+  timeBucketOf,
+  toMinutes,
+} from '../src/commute/estimate';
 import { bucketOf, hardCostScore, monthlyHardCost, percentile } from '../src/scoring';
+
+// ── haversineKm ──
+// 成都纬度（30.65°）下 0.1° 经度 ≈ 9.55 km
+{
+  const d = haversineKm({ lng: 104.0, lat: 30.65 }, { lng: 104.1, lat: 30.65 });
+  assert.ok(Math.abs(d - 9.55) < 0.25, `haversine: ${d}`);
+}
+assert.ok(haversineKm({ lng: 104, lat: 30.6 }, { lng: 104, lat: 30.6 }) < 1e-9);
+// 同一点距离为零；0.1° 纬度 ≈ 11.1 km
+{
+  const d = haversineKm({ lng: 104.0, lat: 30.6 }, { lng: 104.0, lat: 30.7 });
+  assert.ok(Math.abs(d - 11.12) < 0.25, `haversine lat: ${d}`);
+}
+
+// ── estimateMinutes ──
+// 同一点：电瓶车 0 分钟（仅固定开销 0），地铁 = 步行/候车开销 10 分钟
+assert.equal(estimateMinutes('ebike', { lng: 104, lat: 30.6 }, { lng: 104, lat: 30.6 }), 0);
+assert.equal(estimateMinutes('metro', { lng: 104, lat: 30.6 }, { lng: 104, lat: 30.6 }), 10);
+// 更远 → 更久（单调）
+{
+  const near = estimateMinutes('drive', { lng: 104, lat: 30.6 }, { lng: 104.05, lat: 30.6 });
+  const far = estimateMinutes('drive', { lng: 104, lat: 30.6 }, { lng: 104.2, lat: 30.6 });
+  assert.ok(near > 0 && far > near, `estimate: ${near} vs ${far}`);
+}
+// 10 km 电瓶车 ≈ 10 × 1.25 / 18 × 60 = 41.7 分钟
+{
+  const t = estimateMinutes('ebike', { lng: 104.0, lat: 30.65 }, { lng: 104.1, lat: 30.65 });
+  assert.ok(Math.abs(t - 41.7) < 2, `ebike 10km: ${t}`);
+}
+
+// ── ringRadiusKm ──
+// 电瓶车 20 分钟 → 18 × (20/60) / 1.25 = 4.8 km
+assert.ok(Math.abs(ringRadiusKm('ebike', 20) - 4.8) < 0.05);
+assert.ok(ringRadiusKm('ebike', 30) > ringRadiusKm('ebike', 20));
+assert.ok(ringRadiusKm('metro', 60) > ringRadiusKm('metro', 30));
+// 地铁 10 分钟（低于固定开销）→ 半径 0
+assert.equal(ringRadiusKm('metro', 10), 0);
+
+// ── timeBucketOf ──
+assert.equal(timeBucketOf(10), 'great');
+assert.equal(timeBucketOf(20), 'great');
+assert.equal(timeBucketOf(20.1), 'good');
+assert.equal(timeBucketOf(30), 'good');
+assert.equal(timeBucketOf(30.1), 'mid');
+assert.equal(timeBucketOf(60), 'mid');
+assert.equal(timeBucketOf(60.1), 'poor');
+
+// ── commuteScoreOf ──
+assert.equal(commuteScoreOf(20), 10);
+assert.equal(commuteScoreOf(10), 10); // clamp
+assert.equal(commuteScoreOf(40), 5);
+assert.equal(commuteScoreOf(60), 0);
+assert.equal(commuteScoreOf(80), 0); // clamp
+
+// ── toMinutes（单位自适应） ──
+// 2400 秒 = 40 分钟，估算也是 40 → 按秒解释
+assert.ok(Math.abs(toMinutes(2400, 40) - 40) < 0.01);
+// API 直接给了分钟（40），估算 40 → 按分钟解释
+assert.equal(toMinutes(40, 40), 40);
+// 夹取范围
+assert.equal(toMinutes(0, 40), 1);
+assert.equal(toMinutes(99999, 40), 600);
 
 // ── wgs84ToGcj02 ──
 // 公开用例：北京 (116.404, 39.915) → (116.410244, 39.916404)
@@ -62,4 +132,4 @@ assert.equal(bucketOf(4), 'mid');
 assert.equal(bucketOf(3.9), 'poor');
 assert.equal(bucketOf(0), 'poor');
 
-console.log('✔ scoring + coords tests passed');
+console.log('✔ scoring + coords + commute tests passed');

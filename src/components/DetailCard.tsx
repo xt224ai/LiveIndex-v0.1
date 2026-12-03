@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { REPO_URL } from '../config';
 import { MIN_FEE_SAMPLE, bucketOf, hardCostScore, monthlyHardCost } from '../scoring';
+import { COMMUTE_MODE_ICON, COMMUTE_MODE_LABEL, commuteScoreOf, estimateMinutes, timeBucketOf, type CommuteMode } from '../commute/estimate';
+import { useCommuteTimes } from '../commute/useCommute';
 import { useSettings } from '../state/settings';
 import type { CityData, Community, FeeSource } from '../types';
 
@@ -12,6 +14,7 @@ interface Props {
 
 const fmtNum = (v: number | null): string => (v == null ? '—' : String(v));
 const fmtMoney = (v: number): string => Math.round(v).toLocaleString('zh-CN');
+const round1 = (v: number): number => Math.round(v * 10) / 10;
 
 const SOURCE_LABEL: Record<FeeSource['type'], string> = {
   user: '用户提交',
@@ -19,7 +22,9 @@ const SOURCE_LABEL: Record<FeeSource['type'], string> = {
   seed: '种子数据',
 };
 
-/** 预填的「补充数据」issue 正文（markdown 模板支持 body 预填） */
+const MODES: CommuteMode[] = ['metro', 'drive', 'ebike'];
+
+/** 预填的「补充数据」issue 正文 */
 function contributionBody(name: string): string {
   return [
     '### 小区名称',
@@ -42,15 +47,26 @@ export function DetailCard({ c, data, onClose }: Props) {
   const { settings } = useSettings();
   const [showMath, setShowMath] = useState(false);
   const f = c.fees;
+  const dest = settings.commuteDest;
+
+  const { times, loading, refresh } = useCommuteTimes(c, dest);
 
   const scoringReady = data.stats.withFees >= MIN_FEE_SAMPLE;
   const hasFees = f.propertyFee != null;
   const h = hasFees ? monthlyHardCost(f, settings.areaSqm, settings.needParking) : null;
-  const score =
+  const costScore =
     hasFees && scoringReady && data.stats.p10 != null && data.stats.p90 != null && h != null
       ? hardCostScore(h, data.stats.p10, data.stats.p90)
       : null;
-  const bucket = score == null ? 'na' : bucketOf(score);
+
+  const modeScores = MODES.map((m) => (times[m] != null ? commuteScoreOf(times[m] as number) : null));
+  const gotScores = modeScores.filter((s): s is number => s != null);
+  const commuteScore = gotScores.length > 0 ? round1(gotScores.reduce((a, b) => a + b, 0) / gotScores.length) : null;
+  const combined =
+    costScore != null && commuteScore != null
+      ? round1(settings.weightCost * costScore + (1 - settings.weightCost) * commuteScore)
+      : null;
+  const combinedBucket = combined == null ? 'na' : bucketOf(combined);
 
   const issueUrl =
     `${REPO_URL}/issues/new?template=data-add.md&labels=data-add` +
@@ -72,20 +88,33 @@ export function DetailCard({ c, data, onClose }: Props) {
         成都 · {c.district ?? '区县待补充'} · {c.builtYear ? `约${c.builtYear}年` : '年份未知'}
       </div>
 
+      {combined != null && (
+        <div className={`score-hero combined li-b-${combinedBucket}`}>
+          <span className="num">{combined.toFixed(1)}</span>
+          <span className="label">
+            综合 LiveIndex
+            <em>
+              成本 {Math.round(settings.weightCost * 100)}% + 通勤{' '}
+              {Math.round((1 - settings.weightCost) * 100)}%（权重可在设置中调）
+            </em>
+          </span>
+        </div>
+      )}
+
       {hasFees && (
         <>
-          <div className={`score-hero li-b-${bucket}`}>
-            <span className="num">{score == null ? '—' : score.toFixed(1)}</span>
+          <div className={`score-hero li-b-${costScore == null ? 'na' : bucketOf(costScore)}`}>
+            <span className="num">{costScore == null ? '—' : costScore.toFixed(1)}</span>
             <span className="label">
               硬性成本指数
               <em>满分 10 · 越高越省</em>
             </span>
           </div>
 
-          {scoringReady && score != null ? (
+          {scoringReady && costScore != null ? (
             <div className="bars">
               <div className="bar">
-                <i style={{ width: `${score * 10}%` }} />
+                <i style={{ width: `${costScore * 10}%` }} />
               </div>
               <span className="dim">
                 全市分位区间 {fmtMoney(data.stats.p10 ?? 0)} ~ {fmtMoney(data.stats.p90 ?? 0)} 元/月 →
@@ -148,7 +177,51 @@ export function DetailCard({ c, data, onClose }: Props) {
         </div>
       )}
 
-      <div className="commute-soon">🚇 🚗 🛵 通勤指数即将上线：指定上班地点，看三种方式的通勤时间</div>
+      <div className="commute-block">
+        <header>
+          <b>🚇 通勤{dest ? `（到 ${dest.name}）` : ''}</b>
+          {dest && (
+            <button type="button" className="ghost small" onClick={refresh} title="重新规划路线">
+              重算
+            </button>
+          )}
+        </header>
+        {dest ? (
+          <>
+            <div className="commute-modes">
+              {MODES.map((m) => {
+                const t = times[m];
+                const est = estimateMinutes(m, c, dest);
+                return (
+                  <div key={m} className={`commute-mode li-b-${t == null ? 'na' : timeBucketOf(t)}`}>
+                    <span className="mode-name">
+                      {COMMUTE_MODE_ICON[m]} {COMMUTE_MODE_LABEL[m]}
+                    </span>
+                    <span className="mode-time">
+                      {loading && t == null ? '…' : t != null ? `${Math.round(t)} 分钟` : '—'}
+                    </span>
+                    <span className="mode-est dim" title="直线估算">
+                      估 {Math.round(est)}′
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+            {commuteScore != null && (
+              <div className="bars">
+                <div className="bar">
+                  <i style={{ width: `${commuteScore * 10}%` }} />
+                </div>
+                <span className="dim">通勤指数 {commuteScore.toFixed(1)} / 10（≤20 分钟满分，≥60 分钟 0 分）</span>
+              </div>
+            )}
+          </>
+        ) : (
+          <p className="dim">
+            还没有目的地：点顶栏 <b>🎯 通勤</b> 搜索一个上班地点（支持地标 / 公司 / 小区名），这里会显示三种方式的精确路线时间
+          </p>
+        )}
+      </div>
 
       <footer>
         {hasFees && <span className="chip">置信度 {Math.round(f.confidence * 100)}%</span>}

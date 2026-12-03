@@ -4,6 +4,7 @@ import { SearchBar } from './components/SearchBar';
 import { DetailCard } from './components/DetailCard';
 import { Legend } from './components/Legend';
 import { SettingsPanel } from './components/SettingsPanel';
+import { CommutePanel } from './components/CommutePanel';
 import { DAILY_QUOTA, DATA_URL } from './config';
 import { useTodayCalls } from './quota/tracker';
 import { useSettings } from './state/settings';
@@ -16,6 +17,7 @@ export default function App() {
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [selected, setSelected] = useState<Community | null>(null);
   const [showSettings, setShowSettings] = useState(false);
+  const [showCommute, setShowCommute] = useState(false);
   const { settings, update } = useSettings();
   const calls = useTodayCalls();
   const themeName = THEMES.find((t) => t.id === settings.theme)?.name ?? '';
@@ -55,6 +57,14 @@ export default function App() {
         <div className="topbar-actions">
           <button
             type="button"
+            className={`icon-btn${settings.commuteDest ? ' on' : ''}`}
+            title={`通勤${settings.commuteDest ? `：${settings.commuteDest.name}` : '（未设置目的地）'}`}
+            onClick={() => setShowCommute((v) => !v)}
+          >
+            🎯<small>通勤</small>
+          </button>
+          <button
+            type="button"
             className="icon-btn"
             title={`主题：${themeName}（点击切换）`}
             onClick={cycleTheme}
@@ -67,9 +77,11 @@ export default function App() {
         </div>
       </header>
 
+      {showCommute && <CommutePanel onClose={() => setShowCommute(false)} />}
+
       {selected && data && <DetailCard c={selected} data={data} onClose={() => setSelected(null)} />}
 
-      <Legend />
+      <Legend viewMode={settings.viewMode} />
 
       {showSettings && <SettingsPanel onClose={() => setShowSettings(false)} />}
 
@@ -80,6 +92,11 @@ export default function App() {
               ? `成都 · ${data.stats.count} 个小区 · 费用数据 ${data.stats.withFees} 条`
               : '数据加载中…')}
         </span>
+        {settings.commuteDest && (
+          <span className="quota-chip" title={`通勤目的地：${settings.commuteDest.name}`}>
+            🎯 {settings.commuteDest.name}
+          </span>
+        )}
         <span className={scoringReady ? 'quota-chip ok' : 'quota-chip'}>
           {scoringReady
             ? `💰 指数已激活（样本 ${data?.stats.withFees}）`

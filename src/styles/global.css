@@ -838,6 +838,180 @@ a {
   align-self: flex-start;
 }
 
+/* ── 通勤面板 ── */
+.commute-panel {
+  position: absolute;
+  left: 14px;
+  top: 86px;
+  width: 300px;
+  z-index: 22;
+  background: var(--panel);
+  border: 1.5px solid var(--panel-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: calc(100% - 200px);
+  overflow-y: auto;
+}
+
+.commute-panel h3 {
+  margin: 0;
+}
+
+.commute-panel h4 {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
+.commute-panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.commute-panel .search.flat input {
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+.commute-panel .search-results {
+  position: static;
+  margin-top: 6px;
+}
+
+.dest-current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill-btn {
+  border: 1.5px solid var(--panel-border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.pill-btn:hover {
+  border-color: var(--accent);
+}
+
+.pill-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ghost.small {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+/* ── 目的地标记（地图） ── */
+.li-dest {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  background: var(--accent);
+  border: 2px solid #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  font-size: 16px;
+}
+
+.li-dest > * {
+  transform: rotate(45deg);
+}
+
+/* ── 详情卡：通勤区块 ── */
+.commute-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1.5px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.commute-block header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.commute-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.commute-mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bc, var(--c-na)) 14%, var(--panel));
+  border-left: 4px solid var(--bc, var(--c-na));
+}
+
+.commute-mode.na {
+  --bc: var(--c-na);
+}
+
+.commute-mode .mode-name {
+  min-width: 72px;
+}
+
+.commute-mode .mode-time {
+  font-weight: 800;
+}
+
+.commute-mode .mode-est {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+.score-hero.combined {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.score-hero.combined .num,
+.score-hero.combined .label {
+  color: var(--accent);
+}
+
+/* ── 顶栏按钮激活态 ── */
+.icon-btn.on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.icon-btn.on small {
+  color: var(--accent);
+}
+
 /* ── 移动端 ── */
 @media (max-width: 720px) {
   .topbar {
@@ -855,6 +1029,13 @@ a {
 
   .legend {
     display: none;
+  }
+
+  .commute-panel {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    top: 132px;
   }
 
   .detail {

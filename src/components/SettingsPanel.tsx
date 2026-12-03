@@ -63,12 +63,14 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
             min={0}
             max={100}
             value={Math.round(settings.weightCost * 100)}
-            disabled
             onChange={(e) => update({ weightCost: Number(e.target.value) / 100 })}
           />
           <b>{Math.round(settings.weightCost * 100)}%</b>
         </label>
-        <p className="dim hint">通勤指数上线后开放调节，当前仅计算硬性成本</p>
+        <p className="dim hint">
+          综合指数 = 硬性成本 × {Math.round(settings.weightCost * 100)}% + 通勤 ×{' '}
+          {Math.round((1 - settings.weightCost) * 100)}%（需已设置通勤目的地）
+        </p>
 
         <h4>🗺️ 高德配额（本地统计）</h4>
         <div className="quota">
